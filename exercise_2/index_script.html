@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <form id="form">
+        <label for="name">tên</label>
+        <input type="text" id="name" name="name" placeholder="tên" required>
+
+        <label for="price">mail</label>
+        <input type="email" id="price" name="price" placeholder="email" required>
+
+        <button id="button"> thêm</button>
+    </form>
+
+    <table id="table">
+            <th>stt</th>
+            <th>tên</th>
+            <th>email</th>
+            <th>Hành động</th>
+        <tbody id="tbody"></tbody>
+
+    </table>
+
+    <script defer>
+        const arr = [];
+        const form = document.getElementById("form");
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            arr.push({ name: document.getElementById("name").value.trim(), price: document.getElementById("price").value.trim() });
+
+            them();
+        })
+
+        function them() {
+            document.getElementById("tbody").innerHTML = "";
+            arr.forEach((a, b) => {
+                const c = document.createElement("tr");
+                c.innerHTML = `
+                    <td>${b + 1}</td>
+                    <td>${a.name}</td>
+                    <td>${a.price}</td>
+                    <button onclick="xoa(${b})">xóa</button>
+                `;
+                document.getElementById("tbody").appendChild(c);
+            })
+        }
+
+        function xoa(a) {
+            arr.splice(a, 1);
+            them();
+        }
+    </script>
+</body>
+
+</html>
